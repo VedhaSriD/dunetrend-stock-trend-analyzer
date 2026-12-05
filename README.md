@@ -2,8 +2,6 @@
 
 A Python stock analysis dashboard. It loads price history, models stocks and portfolios with **OOP**, detects price patterns with **list comprehensions** (golden crosses, streaks, breakouts, volume spikes and more), and visualises everything with **Matplotlib** in a custom "field map" interface (Desert Sand / Olive Drab / Signal Yellow, no left sidebar).
 
-> Educational tool. Not financial advice.
-
 **Live demo:** _add your Streamlit Community Cloud link here_
 **Screenshots:** _add images from `docs/screenshots/` here_
 

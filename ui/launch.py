@@ -40,4 +40,3 @@ def render_launch() -> None:
     _, mid, _ = st.columns([1, 1, 1])
     with mid:
         st.button("Open Dashboard", type="primary", width="stretch", key="open_dash", on_click=_open_dashboard)
-    st.markdown(f"<div class='disclaimer'>{html.escape(config.DISCLAIMER)}</div>", unsafe_allow_html=True)

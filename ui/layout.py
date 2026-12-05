@@ -136,7 +136,6 @@ def render_ticker_dock() -> None:
             f"<span>{last:,.2f}</span><span class='{cls}'>{arrow}{abs(chg):.1%}</span></div>"
         )
     st.markdown(
-        f"<div class='dock'><div class='dock-items'>{''.join(items)}</div>"
-        f"<div class='dock-note'>{html.escape(config.DISCLAIMER)}</div></div>",
+        f"<div class='dock'><div class='dock-items'>{''.join(items)}</div></div>",
         unsafe_allow_html=True,
     )

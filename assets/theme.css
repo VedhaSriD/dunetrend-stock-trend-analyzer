@@ -12,7 +12,7 @@
 [data-testid="stSidebar"], [data-testid="collapsedControl"], [data-testid="stSidebarCollapsedControl"],
 [data-testid="stSidebarNav"], [data-testid="stHeader"], [data-testid="stToolbar"], #MainMenu, footer{display:none !important;}
 .stApp{background:var(--sand); color:var(--text); font-family:var(--font-body);}
-.block-container{max-width:1400px; padding:0.6rem 1.6rem 6.5rem 1.6rem !important;}
+.block-container{max-width:1400px; padding:0.6rem 1.6rem 8.5rem 1.6rem !important;}
 h1,h2,h3,h4{font-family:var(--font-head); color:var(--olive-dark); letter-spacing:-0.01em;}
 .mono{font-family:var(--font-mono);}
 
@@ -111,7 +111,6 @@ table.dt tr:nth-child(even) td{background:rgba(226,185,153,.25);}
 .dock-items::-webkit-scrollbar{display:none;}
 .dock-item{display:flex; align-items:center; gap:.5rem; white-space:nowrap; font-family:var(--font-mono); font-size:.8rem;}
 .dock-item b{font-family:var(--font-head);} .dock-up{color:#C9D68A;} .dock-down{color:#E0A67A;}
-.dock-note{flex-shrink:0; margin-left:auto; color:var(--sand); font-size:.72rem; white-space:nowrap;}
 
 /* ---- launch screen ------------------------------------------------------ */
 .launch-bg{position:fixed; inset:0; z-index:-1; background:var(--sand) url("{{CONTOUR}}") center/cover no-repeat;}
@@ -124,11 +123,10 @@ table.dt tr:nth-child(even) td{background:rgba(226,185,153,.25);}
 @keyframes draw{to{stroke-dashoffset:0;}}
 .chips{display:flex; gap:.7rem; justify-content:center; flex-wrap:wrap; margin:1.1rem 0 .4rem;}
 .chip{background:var(--sand-card); border:1px solid var(--olive-light); color:var(--olive-dark); border-radius:999px; padding:.35rem .95rem; font-size:.85rem; font-weight:600;}
-.disclaimer{color:var(--umber); font-size:.78rem; text-align:center; margin-top:.8rem;}
 
 /* ---- responsive --------------------------------------------------------- */
 @media (max-width: 900px){
-  .block-container{padding:0.4rem 0.7rem 6.5rem 0.7rem !important;}
+  .block-container{padding:0.4rem 0.7rem 8.5rem 0.7rem !important;}
   [data-testid="stHorizontalBlock"]{flex-wrap:wrap !important;}
   [data-testid="stColumn"]{min-width:100% !important;}
   .launch h1{font-size:2.5rem;}

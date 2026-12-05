@@ -10,7 +10,6 @@ ASSETS_DIR = BASE_DIR / "assets"
 
 APP_NAME = "DuneTrend"
 TAGLINE = "Read the terrain of the market."
-DISCLAIMER = "Educational tool. Not financial advice."
 
 # --- Theme (60 / 30 / 10 rule) ---------------------------------------------
 PALETTE = {
@@ -54,6 +53,13 @@ VOLUME_SPIKE_MULT = 2.0
 RSI_LOW = 30
 RSI_HIGH = 70
 ENABLE_MOTION_JS = True
+# Approximate fixed demo FX rates for converting holdings to USD base currency
+FX_TO_USD: dict[str, float] = {"USD": 1.0, "INR": 1.0 / 84.0}
+
+
+def fx_rate_to_usd(symbol: str) -> float:
+    """Return approximate fixed FX rate from the symbol's native currency to USD."""
+    return FX_TO_USD["INR"] if symbol.upper().endswith((".NS", ".BO")) else FX_TO_USD["USD"]
 STREAK_LEN = 3
 REVERSAL_DOWN_DAYS = 3
 REVERSAL_UP = 0.02

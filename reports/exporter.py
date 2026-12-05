@@ -79,7 +79,6 @@ class ReportExporter:
 
         foot = fig.add_subplot(gs[5, :])
         foot.set_axis_off()
-        foot.text(0.5, 0.5, config.DISCLAIMER, ha="center", va="center", fontsize=7, color=C.umber, transform=foot.transAxes)
         return fig
 
     # ---- export ------------------------------------------------------------

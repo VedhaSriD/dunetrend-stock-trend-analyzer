@@ -75,3 +75,28 @@ def test_empty_portfolio():
     assert p.total_value() == 0 and p.weights() == {}
     assert p.best_performer() is None and p.value_history() == ([], [])
     assert p.correlation_matrix() == ([], [])
+
+
+def test_mixed_currency_portfolio_converts_to_usd():
+    import datetime as dt
+    import config
+    from models.holding import Holding
+    from models.portfolio import StockPortfolio
+    from models.price_point import PricePoint
+    from models.stock import Stock
+
+    base = dt.date(2025, 1, 1)
+    usd_pts = [PricePoint(base + dt.timedelta(days=i), 100.0, 101.0, 99.0, 100.0, 1000) for i in range(5)]
+    inr_pts = [PricePoint(base + dt.timedelta(days=i), 4200.0, 4210.0, 4190.0, 4200.0, 1000) for i in range(5)]
+    aapl = Stock("AAPL", "Apple", usd_pts)
+    tcs = Stock("TCS.NS", "TCS", inr_pts)
+
+    pf = StockPortfolio("Mixed")
+    pf.add(aapl, 10, 100.0)    # $1,000 USD
+    pf.add(tcs, 2, 4200.0)     # 8,400 INR = $100 USD at 1/84
+
+    expected_tcs_usd = 8400.0 * config.FX_TO_USD["INR"]
+    assert abs(pf.total_value() - (1000.0 + expected_tcs_usd)) < 1e-6
+    w = pf.weights()
+    assert w["AAPL"] > 0.85
+    assert w["TCS.NS"] < 0.15

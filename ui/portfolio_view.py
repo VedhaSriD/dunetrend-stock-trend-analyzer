@@ -66,14 +66,26 @@ def render(ctx: AppContext) -> None:
         kpi("Best", best[0], pct(best[1]), tone_of(best[1]))
     with k[4]:
         kpi("Worst", worst[0], pct(worst[1]), tone_of(worst[1]))
+    st.markdown("<div class='card-note' style='margin:-0.2rem 0 .6rem;'>Totals converted to USD at fixed demo rates.</div>", unsafe_allow_html=True)
 
     left, right = st.columns([1.5, 1], gap="medium")
     with left:
         with card("pf_table", "Holdings", note=f"max drawdown {pct(portfolio.max_drawdown())}"):
             weights = portfolio.weights()
             rows = [
-                [h.symbol, f"{h.qty:g}", f"{h.buy_price:,.2f}", f"{h.stock.latest_price:,.2f}", f"{h.market_value:,.2f}",
-                 (f"{h.pnl:+,.2f}", tone_of(h.pnl)), (pct(h.pnl_pct), tone_of(h.pnl_pct)), pct(weights[h.symbol], signed=False)]
+                [
+                    h.symbol,
+                    f"{h.qty:g}",
+                    f"{config.currency_symbol(h.symbol)}{h.buy_price:,.2f}",
+                    f"{config.currency_symbol(h.symbol)}{h.stock.latest_price:,.2f}",
+                    f"${h.market_value * config.fx_rate_to_usd(h.symbol):,.2f}",
+                    (
+                        f"{'+' if h.pnl >= 0 else '-'}${abs(h.pnl * config.fx_rate_to_usd(h.symbol)):,.2f}",
+                        tone_of(h.pnl),
+                    ),
+                    (pct(h.pnl_pct), tone_of(h.pnl_pct)),
+                    pct(weights[h.symbol], signed=False),
+                ]
                 for h in portfolio
             ]
             st.markdown(html_table(["Symbol", "Qty", "Buy", "Last", "Value", "P&L", "P&L %", "Weight"], rows), unsafe_allow_html=True)

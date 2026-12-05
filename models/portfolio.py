@@ -4,6 +4,7 @@ from __future__ import annotations
 import datetime as dt
 from typing import Iterator
 
+import config
 from analysis.indicators import drawdown_series, pearson
 from models.holding import Holding
 from models.stock import Stock, align_closes
@@ -54,10 +55,10 @@ class StockPortfolio:
 
     # ---- valuation ---------------------------------------------------------
     def total_value(self) -> float:
-        return sum(h.market_value for h in self)
+        return sum(h.market_value * config.fx_rate_to_usd(h.symbol) for h in self)
 
     def invested(self) -> float:
-        return sum(h.cost for h in self)
+        return sum(h.cost * config.fx_rate_to_usd(h.symbol) for h in self)
 
     def pnl(self) -> float:
         return self.total_value() - self.invested()
@@ -67,9 +68,9 @@ class StockPortfolio:
         return self.pnl() / inv if inv else 0.0
 
     def weights(self) -> dict[str, float]:
-        """Share of total market value per symbol (sums to 1.0)."""
+        """Share of total market value per symbol in USD (sums to 1.0)."""
         total = self.total_value()
-        return {h.symbol: h.market_value / total for h in self} if total else {}
+        return {h.symbol: (h.market_value * config.fx_rate_to_usd(h.symbol)) / total for h in self} if total else {}
 
     def best_performer(self) -> tuple[str, float] | None:
         """(symbol, return) of the best holding, or None when empty."""
@@ -92,7 +93,7 @@ class StockPortfolio:
         if not holdings:
             return [], []
         dates, series = align_closes([h.stock for h in holdings])
-        values = [sum(h.qty * series[h.symbol][k] for h in holdings) for k in range(len(dates))]
+        values = [sum(h.qty * series[h.symbol][k] * config.fx_rate_to_usd(h.symbol) for h in holdings) for k in range(len(dates))]
         return dates, values
 
     def max_drawdown(self) -> float:
