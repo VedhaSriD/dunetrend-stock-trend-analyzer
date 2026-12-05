@@ -1,0 +1,183 @@
+:root{
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 220ms;
+  --dur-med: 380ms;
+  --dur-slow: 560ms;
+  --stagger: 70ms;
+}
+
+/* ---- 1. Gradients & subtle glows ---------------------------------------- */
+.stApp{
+  background: linear-gradient(165deg, #F6E8D6 0%, #EDC9AF 52%, #E8BE9E 100%) !important;
+}
+[class*="st-key-topbar"]{
+  background: linear-gradient(135deg, #434D20 0%, #5E6B2F 60%, #6D7B38 100%) !important;
+}
+.dock{
+  background: linear-gradient(90deg, #3A431B 0%, #434D20 50%, #4E5A26 100%) !important;
+}
+[class*="st-key-card_ov_gauge"]{
+  background: radial-gradient(circle at 50% 42%, rgba(255, 196, 0, 0.14) 0%, rgba(246, 232, 214, 0.98) 62%) !important;
+}
+.stTabs [data-baseweb="tab"][aria-selected="true"]{
+  background: radial-gradient(ellipse at 50% 85%, rgba(255, 196, 0, 0.20) 0%, transparent 72%) !important;
+  border-radius: 10px 10px 0 0;
+}
+.stTabs [data-baseweb="tab-highlight"]{
+  transition: transform 320ms var(--ease), width 320ms var(--ease) !important;
+}
+
+/* ---- 2. Cascading / staggered entrance ---------------------------------- */
+@keyframes dtFadeRise{
+  from{ opacity: 0; transform: translateY(14px); }
+  to{ opacity: 1; transform: translateY(0); }
+}
+
+.kpi,
+.insight-card,
+[class*="st-key-card_"],
+.hit-row{
+  animation: dtFadeRise var(--dur-med) var(--ease) both;
+  animation-delay: calc(var(--i, 0) * var(--stagger));
+}
+
+/* ---- 7. Hover effects & tactile feel ------------------------------------ */
+.kpi,
+.insight-card,
+[class*="st-key-card_"]{
+  transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+.kpi:hover,
+.insight-card:hover,
+[class*="st-key-card_"]:hover{
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(67, 77, 32, 0.16) !important;
+}
+
+.stButton > button,
+.stDownloadButton > button,
+[data-testid="stFormSubmitButton"] > button,
+[class*="st-key-range"] label,
+[class*="st-key-pl_pattern"] label,
+.chip{
+  transition: transform var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+.stButton > button:active,
+.stDownloadButton > button:active,
+[data-testid="stFormSubmitButton"] > button:active,
+[class*="st-key-range"] label:active,
+[class*="st-key-pl_pattern"] label:active,
+.chip:active{
+  transform: scale(0.97) !important;
+}
+
+/* Table row left olive bar highlight */
+table.dt tbody tr{
+  transition: background-color var(--dur-fast) var(--ease);
+}
+table.dt tbody tr td:first-child{
+  border-left: 3px solid transparent;
+  transition: border-color var(--dur-fast) var(--ease);
+}
+table.dt tbody tr:hover td{
+  background: rgba(138, 150, 80, 0.16) !important;
+}
+table.dt tbody tr:hover td:first-child{
+  border-left-color: var(--olive);
+}
+
+/* Pattern-hit row hover & meaning reveal */
+.hit-row{
+  flex-wrap: wrap;
+  padding: .38rem .35rem;
+  border-radius: 8px;
+  transition: background-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+.hit-row:hover{
+  background: rgba(138, 150, 80, 0.12);
+  transform: translateX(2px);
+}
+.hit-meaning{
+  flex-basis: 100%;
+  font-size: .74rem;
+  color: var(--umber);
+  padding-left: 1.15rem;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height var(--dur-fast) var(--ease), opacity var(--dur-fast) var(--ease), margin-top var(--dur-fast) var(--ease);
+}
+.hit-row:hover .hit-meaning{
+  max-height: 40px;
+  opacity: 1;
+  margin-top: .18rem;
+}
+
+/* ---- 3. Skeleton screens & state transitions ---------------------------- */
+@keyframes dtShimmer{
+  0%{ background-position: -200% 0; }
+  100%{ background-position: 200% 0; }
+}
+.skeleton-box{
+  background: linear-gradient(90deg, rgba(237,201,175,0.55) 25%, rgba(138,150,80,0.22) 50%, rgba(237,201,175,0.55) 75%);
+  background-size: 200% 100%;
+  animation: dtShimmer 1.3s var(--ease) infinite;
+  border-radius: 14px;
+  border: 1px solid rgba(94,107,47,0.18);
+}
+.skeleton-kpi{ height: 92px; margin-bottom: .7rem; }
+.skeleton-gauge{ height: 270px; }
+.skeleton-chart{ height: 340px; margin-bottom: .7rem; }
+.skeleton-row{ height: 36px; margin-bottom: .45rem; border-radius: 8px; }
+
+.state-panel{
+  animation: dtFadeRise var(--dur-med) var(--ease) both;
+}
+
+/* ---- 5. Interactive dock marquee & live pulse --------------------------- */
+@keyframes dtMarquee{
+  0%{ transform: translateX(0); }
+  100%{ transform: translateX(-50%); }
+}
+.dock-items{
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+  width: max-content;
+  animation: dtMarquee 28s linear infinite;
+}
+.dock:hover .dock-items{
+  animation-play-state: paused;
+}
+.dock-item{
+  cursor: pointer;
+  padding: .15rem .35rem;
+  border-radius: 6px;
+  transition: background-color var(--dur-fast) var(--ease);
+}
+.dock-item:hover{
+  background: rgba(255, 196, 0, 0.16);
+}
+
+@keyframes dtPulse{
+  0%, 100%{ box-shadow: 0 0 0 0 rgba(255, 196, 0, 0.55); }
+  50%{ box-shadow: 0 0 0 6px rgba(255, 196, 0, 0); }
+}
+.live-pulse{
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--yellow);
+  animation: dtPulse 2s ease-in-out infinite;
+  margin-right: 4px;
+}
+
+/* ---- Reduced motion ----------------------------------------------------- */
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
