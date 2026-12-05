@@ -14,6 +14,7 @@
 .stApp{background:var(--sand); color:var(--text); font-family:var(--font-body);}
 .block-container{max-width:1400px; padding:0.6rem 1.6rem 8.5rem 1.6rem !important;}
 h1,h2,h3,h4{font-family:var(--font-head); color:var(--olive-dark); letter-spacing:-0.01em;}
+[data-testid="stHeaderActionElements"], a.header-anchor{display:none !important;}
 .mono{font-family:var(--font-mono);}
 
 /* ---- top command bar (olive) ------------------------------------------- */
@@ -44,6 +45,7 @@ h1,h2,h3,h4{font-family:var(--font-head); color:var(--olive-dark); letter-spacin
 .stTabs [data-baseweb="tab"]{font-family:var(--font-head); font-weight:700; color:var(--olive-dark); padding:.5rem 1.1rem; border:none !important; outline:none !important; box-shadow:none !important;}
 .stTabs [data-baseweb="tab"]::before, .stTabs [data-baseweb="tab"]::after{display:none !important; content:none !important;}
 .stTabs [data-baseweb="tab"][aria-selected="true"]{color:var(--olive-dark); border:none !important;}
+.stTabs [data-baseweb="tab"]:focus, .stTabs [data-baseweb="tab"]:focus-visible{outline:none !important; box-shadow:none !important;}
 .stTabs [data-baseweb="tab-highlight"]{background-color:var(--yellow) !important; height:4px !important; border-radius:4px;}
 .stTabs [data-baseweb="tab-border"]{background:transparent !important;}
 

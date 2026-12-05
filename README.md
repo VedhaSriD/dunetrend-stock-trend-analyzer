@@ -2,8 +2,8 @@
 
 A Python stock analysis dashboard. It loads price history, models stocks and portfolios with **OOP**, detects price patterns with **list comprehensions** (golden crosses, streaks, breakouts, volume spikes and more), and visualises everything with **Matplotlib** in a custom "field map" interface (Desert Sand / Olive Drab / Signal Yellow, no left sidebar).
 
-**Live demo:** _add your Streamlit Community Cloud link here_
-**Screenshots:** _add images from `docs/screenshots/` here_
+**Live demo:** https://dunetrend-stock-trend-analyzer-8qocket29btmffkw5nmor2.streamlit.app/
+**Screenshots:** See [Screenshots](#screenshots) below.
 
 ## Quick start
 
@@ -20,7 +20,7 @@ The app works fully **offline**: six sample CSVs are bundled in `data/sample/`.
 Run the tests:
 
 ```bash
-pytest            # 70+ tests: indicators, patterns, portfolio, data, charts, app smoke tests
+pytest            # 72 tests: indicators, patterns, portfolio, data, charts, app smoke tests
 ```
 
 ## Features
@@ -76,4 +76,8 @@ Push to GitHub, then on https://share.streamlit.io choose the repo with `app.py`
 * Data flow: `CSV / yfinance -> DataProvider.get() -> validation -> Stock -> indicators -> PatternDetector -> ChartFactory -> Streamlit`.
 * Bad data raises a clear `DataError` (negative prices, missing columns, empty files).
 * Needs Python 3.10+ (developed on 3.12) and Streamlit 1.52+.
-* The portfolio does not convert currencies. Mixing USD and INR stocks shows raw numbers.
+* Portfolio totals, weights, and value history convert holdings to USD at fixed demo FX rates.
+
+## Screenshots
+
+![Example TSLA Report](docs/screenshots/example_report_TSLA.png)
